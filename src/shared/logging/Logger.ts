@@ -44,18 +44,7 @@ export class Logger implements ILogger {
         };
 
         const output = JSON.stringify(logEntry);
-
-        switch (level) {
-            case 'error':
-            case 'fatal':
-                console.error(output);
-                break;
-            case 'warn':
-                console.warn(output);
-                break;
-            default:
-                console.log(output);
-        }
+        console.error(output);
     }
 
     trace(message: string, meta?: object): void {
@@ -108,4 +97,3 @@ export class Logger implements ILogger {
         return childLogger;
     }
 }
-
